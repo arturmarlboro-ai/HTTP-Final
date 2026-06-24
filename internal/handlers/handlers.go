@@ -62,8 +62,8 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "ошибка конвертации", http.StatusInternalServerError)
 		return
 	}
-	log.Println("data: ", string(data))
-	log.Println("convString: ", convString)
+	//log.Println("data: ", string(data))
+	//log.Println("convString: ", convString)
 
 	//ограничим работу
 	//root, err := os.OpenRoot("HTTP-Final")
@@ -96,6 +96,7 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte("Файл успешно загружен и конвертирован"))
+	//w.Write([]byte("Файл успешно загружен и конвертирован"))
+	fmt.Fprint(w, convString)
 
 }
