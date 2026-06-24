@@ -94,7 +94,7 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "ошибка записи в файл", http.StatusInternalServerError)
 		return
 	}
-	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(http.StatusOK)
 	w.Write([]byte("Файл успешно загружен и конвертирован"))
 
